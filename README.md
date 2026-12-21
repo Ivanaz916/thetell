@@ -1,0 +1,91 @@
+# The Tell
+
+**Tell me without telling me.** A curated catalog of alternative datasets that indirectly reveal sustainability behavior.
+
+## Why
+
+Self-reported sustainability data is noisy, lagging and easy to game. Other datasets reveal the same behavior indirectly: what was built, bought, permitted, registered or dispatched. The Tell catalogs those datasets and says plainly what each one can and cannot show.
+
+## First edition: the grid, from one town
+
+The catalog starts small: one town (Arlington, Massachusetts), one community electricity program, one grid operator.
+
+### Arlington Community Electricity (ACE)
+
+ACE is the Town of Arlington's municipal aggregation program. It changes the supply portion of an electric bill; Eversource still delivers the power. The ACE site says supply is about half of a typical bill.
+
+Prices as listed on ace.arlingtonma.gov, retrieved 2026-12-20:
+
+| Product | Price | MA Class I renewable content (2026) |
+|---|---|---|
+| Arlington Basic | 13.380 ¢/kWh | 30% (state minimum) |
+| ACE Local Green (default) | 16.230 ¢/kWh | 100% |
+| ACE Local Greenest | 17.430 ¢/kWh | 130% |
+| Eversource Basic Service (Aug 2026 – Jan 2027) | 17.323 ¢/kWh | 30% (state minimum) |
+
+The ACE contract runs from November 2024 to December 2027. The renewable content is delivered through renewable energy certificates (RECs), which are matched to usage over a year.
+
+### The grid behind it
+
+Arlington sits inside ISO New England (ISO-NE), one of the regional operators that run wholesale power markets without owning plants or lines. Each operator runs three kinds of market:
+
+- **Energy:** day-ahead and real-time prices that vary by location.
+- **Capacity:** payments to generators for being available in future years.
+- **Ancillary services:** fast-responding resources that hold the grid at 60 Hz.
+
+Background on how these markets came to exist is drawn from the Stepchange Show episode "The Story of the Grid" (stepchange.show/grid).
+
+### The core idea
+
+ACE's claim is contractual and annual. The grid's behavior is physical and hourly. The difference between the two is the first "tell":
+
+1. **Claim vs. physics:** a 100% renewable default on paper, against the actual ISO-NE fuel mix in the hours Arlington uses power.
+2. **The other half of the bill:** capacity, transmission and delivery costs that an aggregation program cannot change.
+3. **Revealed preference:** how many residents opt down to Basic or up to Greenest as the price gap moves.
+
+## Entry format
+
+Every catalog entry has the same fields:
+
+- **Claim:** what is said or reported.
+- **Tell:** the indirect signal.
+- **Source:** dataset and publisher.
+- **Granularity:** geographic and time resolution.
+- **Cadence:** how often it updates.
+- **Licence:** terms of use.
+- **What it can't tell you:** limits and confounders.
+
+## Candidate entries
+
+Sources below are candidates. Access terms and town-level coverage have not been verified yet.
+
+| Claim | Tell | Candidate source |
+|---|---|---|
+| "100% renewable" default | Hourly fuel mix when power is actually used | ISO-NE real-time fuel mix; EIA hourly grid monitor |
+| REC supply is adequate | Suppliers paying the compliance penalty instead | MA DOER compliance reports; NEPOOL GIS public reports |
+| Competitive, stable price | Wholesale and capacity prices for the Boston zone | ISO-NE zonal prices and capacity auction results |
+| Residents choose green | Opt-out and opt-down rates | ACE aggregation plan and DPU filings |
+| The town is electrifying | Heat pump, solar, EV charger and service-upgrade permits | Arlington building permits; Mass Save town-level data |
+| EV adoption is rising | Registrations by fuel type | Massachusetts Vehicle Census |
+| Solar is growing | Installed capacity against rooftop potential | MassCEC production tracking; Eversource hosting capacity maps |
+| Clean energy is coming | Projects stuck in or withdrawn from the queue | ISO-NE interconnection queue |
+
+## Principles
+
+- **Complement, not exposé.** RECs are a legitimate instrument. The aim is to add an hourly, physical view next to the annual, contractual one.
+- **Aggregate only.** Permit and meter data is published at town or neighborhood level, never by address.
+- **State the limits.** Every entry says what the data cannot show.
+
+## Roadmap
+
+1. Catalog of 12–15 entries as a Markdown doc and a static HTML page.
+2. Verify access, licence and coverage for each source.
+3. First live view: "When is Arlington actually green?" — the hourly grid mix against the annual claim.
+
+## Status
+
+Early planning. No data or code yet.
+
+## Disclaimer
+
+Independent project. Not affiliated with the Town of Arlington, ACE, Eversource, ISO-NE or Stepchange.
