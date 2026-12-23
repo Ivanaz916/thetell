@@ -132,7 +132,7 @@ Pushes to `main` run `.github/workflows/deploy-pythonanywhere.yml`, which pulls 
 One-time setup on PythonAnywhere:
 
 1. In a Bash console, clone the repo to `~/thetell`, create a virtualenv and run `pip install -r requirements.txt`. Leave that console open; the workflow sends `git pull` to it.
-2. On the Web tab, add a web app with manual configuration, and point it at the virtualenv.
+2. On the Web tab, add a web app. If `<username>.pythonanywhere.com` is already used by another site, choose "Your own domain" and enter `thetell-<username>.pythonanywhere.com`; this needs a plan that allows more than one web app. Pick manual configuration, and point the web app at the virtualenv.
 3. Edit the web app's WSGI file so it contains:
 
    ```python
@@ -153,9 +153,9 @@ One-time setup on GitHub, under Settings → Secrets and variables → Actions:
 | `PA_USERNAME` | Secret | PythonAnywhere username |
 | `PA_API_TOKEN` | Secret | API token from the PythonAnywhere Account page |
 | `PA_CONSOLE_ID` | Secret | ID of the open Bash console (the number in its URL) |
-| `PA_WEBAPP_DOMAIN` | Variable, optional | Only if the site isn't at `<username>.pythonanywhere.com` |
+| `PA_WEBAPP_DOMAIN` | Variable | The web app's address, e.g. `thetell-<username>.pythonanywhere.com`. Leave unset if the site is at `<username>.pythonanywhere.com`. |
 
-`api.eia.gov` is on PythonAnywhere's allowlist for free accounts, so the live data works there. PythonAnywhere's free and Developer plans include one web app each, so if another site already uses it, this one needs a Custom plan with a second web app.
+`api.eia.gov` is on PythonAnywhere's allowlist for free accounts, so the live data works there. PythonAnywhere's free and Developer plans include one web app each; the Custom plan allows more.
 
 After changing `requirements.txt`, run `pip install -r requirements.txt` in the PythonAnywhere virtualenv by hand; the workflow only pulls code.
 
