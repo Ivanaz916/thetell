@@ -76,15 +76,98 @@ Sources below are candidates. Access terms and town-level coverage have not been
 - **Aggregate only.** Permit and meter data is published at town or neighborhood level, never by address.
 - **State the limits.** Every entry says what the data cannot show.
 
+## The site
+
+A [Dash](https://dash.plotly.com/) app with a splash page and a page of cards, one card per tell.
+
+| Path | What it is |
+|---|---|
+| `app.py` | The app: splash page, tells page and routing. |
+| `eia.py` | Fetches hourly ISO-NE generation from the EIA API and works out the shares. |
+| `tells/card.py` | The shared card layout: data on top, claim, headline, blurb, click-to-reveal tell, sources. |
+| `tells/renewable_default.py` | The first tell. |
+| `tells/__init__.py` | The list of live tells and the "coming soon" slots. |
+| `assets/style.css` | All styling. |
+| `tests/` | Tests for the share calculation and the saved-data fallback. |
+
+### Run it
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe app.py
+```
+
+Then open http://127.0.0.1:8050/.
+
+The app uses EIA's shared `DEMO_KEY` unless `EIA_API_KEY` is set. The demo key is rate limited, so register a free key at https://www.eia.gov/opendata/ and set it before running:
+
+```powershell
+$env:EIA_API_KEY = "your-key"
+```
+
+Data is refreshed at most every 30 minutes. If EIA can't be reached, the card shows the last saved copy and says so.
+
+### Run the tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install pytest
+.\.venv\Scripts\python.exe -m pytest
+```
+
+### Add the splash photo
+
+Save a photo as `assets/splash.jpg` (`.jpeg`, `.png` and `.webp` also work). The splash page picks it up and darkens it so the title stays readable. Without a photo it shows a gradient.
+
+### Add a tell
+
+1. Copy `tells/renewable_default.py` to a new module and change its `build()` function. It returns `tell_card(...)`.
+2. Add the new `build` to `TELLS` in `tells/__init__.py`.
+3. Remove its entry from `UPCOMING` if it had a "coming soon" slot.
+
+### Deploy to PythonAnywhere
+
+Pushes to `main` run `.github/workflows/deploy-pythonanywhere.yml`, which pulls the code on PythonAnywhere and reloads the web app. Until the secrets below exist, the workflow skips itself.
+
+One-time setup on PythonAnywhere:
+
+1. In a Bash console, clone the repo to `~/thetell`, create a virtualenv and run `pip install -r requirements.txt`. Leave that console open; the workflow sends `git pull` to it.
+2. On the Web tab, add a web app with manual configuration, and point it at the virtualenv.
+3. Edit the web app's WSGI file so it contains:
+
+   ```python
+   import os
+   import sys
+
+   os.environ["EIA_API_KEY"] = "your-key"
+   sys.path.insert(0, "/home/<username>/thetell")
+
+   from app import app
+   application = app.server
+   ```
+
+One-time setup on GitHub, under Settings → Secrets and variables → Actions:
+
+| Name | Kind | Value |
+|---|---|---|
+| `PA_USERNAME` | Secret | PythonAnywhere username |
+| `PA_API_TOKEN` | Secret | API token from the PythonAnywhere Account page |
+| `PA_CONSOLE_ID` | Secret | ID of the open Bash console (the number in its URL) |
+| `PA_WEBAPP_DOMAIN` | Variable, optional | Only if the site isn't at `<username>.pythonanywhere.com` |
+
+`api.eia.gov` is on PythonAnywhere's allowlist for free accounts, so the live data works there. PythonAnywhere's free and Developer plans include one web app each, so if another site already uses it, this one needs a Custom plan with a second web app.
+
+After changing `requirements.txt`, run `pip install -r requirements.txt` in the PythonAnywhere virtualenv by hand; the workflow only pulls code.
+
 ## Roadmap
 
-1. Catalog of 12–15 entries as a Markdown doc and a static HTML page.
-2. Verify access, licence and coverage for each source.
-3. First live view: "When is Arlington actually green?" — the hourly grid mix against the annual claim.
+1. More tells, starting with the two "coming soon" slots.
+2. Verify access, licence and coverage for each remaining candidate source.
+3. A written catalog of all entries in the format above.
 
 ## Status
 
-Early planning. No data or code yet.
+The site runs locally with one live tell: the 100% renewable default against the New England grid's hourly fuel mix. It is not deployed yet.
 
 ## Disclaimer
 
